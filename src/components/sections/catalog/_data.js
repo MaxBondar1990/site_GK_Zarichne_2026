@@ -41,5 +41,8 @@ export const apartments = [{
   }
 ];
 export const format = n => n.toLocaleString('uk-UA');
+
+export const pricePerSquareMeter = 30_000;
+export const estimatedPrice = area => `${format(Math.round(area * pricePerSquareMeter))} грн`;
 export const card = a =>
-  `<article class="apartment-card"><a class="apartment-card__picture" href="apartment.html?id=${a.id}"><span class="image-ribbon">План ${a.id}</span><img class="apartment-card__image" src="${asset(a.plan)}" alt="Планування ${a.id}" loading="lazy" width="420" height="320"></a><div class="apartment-card__body"><h3 class="apartment-card__title">Планування ${a.id}</h3><p class="apartment-card__meta">${a.rooms}-кімнатна</p><p class="apartment-card__area">${format(a.area)} <small>м²</small></p><p class="apartment-card__meta">Поверх — уточнюється</p><p class="apartment-card__price"><span>Ціна</span> За запитом</p><a class="text-link" href="apartment.html?id=${a.id}">Переглянути</a></div></article>`;
+  `<article class="apartment-card"><a class="apartment-card__picture" href="apartment.html?id=${a.id}"><span class="image-ribbon">План ${a.id}</span><img class="apartment-card__image" src="${asset(a.plan)}" alt="Планування ${a.id}" loading="lazy" width="420" height="320"></a><div class="apartment-card__body"><h3 class="apartment-card__title">Планування ${a.id}</h3><p class="apartment-card__meta">${a.rooms}-кімнатна</p><p class="apartment-card__area">${format(a.area)} <small>м²</small></p><p class="apartment-card__meta">Поверх — уточнюється</p><p class="apartment-card__price"><span>Орієнтовна вартість</span> ${estimatedPrice(a.area)}</p><a class="text-link" href="apartment.html?id=${a.id}">Переглянути</a></div></article>`;

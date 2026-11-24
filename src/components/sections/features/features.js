@@ -13,6 +13,72 @@ root.addEventListener('click', event => {
   panel.hidden = !open;
   ScrollTrigger.refresh();
 });
+const slideshow = root.querySelector('[data-apartment-slideshow]');
+if (slideshow) {
+  const slides = [...slideshow.querySelectorAll('.feature-tile__slide')];
+  const controls = slideshow.querySelector('.feature-tile__slide-controls');
+  const dots = [...controls.querySelectorAll('.feature-tile__slide-dot')];
+  const toggleMotion = controls.querySelector('.feature-tile__slide-pause');
+  const enlarge = slideshow.querySelector('.feature-tile__slide-enlarge');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0;
+  let timer;
+  let playing = !reducedMotion.matches;
+  let visible = false;
+  let hovered = false;
+
+  function scheduleNext() {
+    clearTimeout(timer);
+    if (!playing || !visible || hovered || slideshow.contains(document.activeElement) || document.hidden) return;
+    timer = setTimeout(() => showSlide((index + 1) % slides.length), 5500);
+  }
+
+  function showSlide(next) {
+    index = next;
+    slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== index)));
+    dots.forEach((dot, i) => {
+      if (i === index) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    enlarge.href = slides[index].src;
+    enlarge.dataset.caption = slides[index].alt;
+    scheduleNext();
+  }
+
+  function setPlaying(value) {
+    playing = value;
+    toggleMotion.toggleAttribute('data-playing', playing);
+    toggleMotion.setAttribute('aria-label', playing ? 'Призупинити слайдшоу' : 'Увімкнути слайдшоу');
+    scheduleNext();
+  }
+
+  controls.hidden = false;
+  setPlaying(playing);
+  dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+  toggleMotion.addEventListener('click', () => setPlaying(!playing));
+  enlarge.addEventListener('click', () => setPlaying(false));
+  document.addEventListener('visibilitychange', scheduleNext);
+  slideshow.addEventListener('focusin', scheduleNext);
+  slideshow.addEventListener('focusout', () => queueMicrotask(scheduleNext));
+  slideshow.addEventListener('pointerenter', ({ pointerType }) => {
+    if (pointerType !== 'mouse') return;
+    hovered = true;
+    scheduleNext();
+  });
+  slideshow.addEventListener('pointerleave', ({ pointerType }) => {
+    if (pointerType !== 'mouse') return;
+    hovered = false;
+    scheduleNext();
+  });
+  reducedMotion.addEventListener('change', ({ matches }) => {
+    if (matches) setPlaying(false);
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .5;
+    scheduleNext();
+  }, { threshold: .5 }).observe(slideshow);
+}
+
 const media = gsap.matchMedia();
 media.add('(prefers-reduced-motion: no-preference)', () => {
   const tiles = root.querySelectorAll('.feature-tile');

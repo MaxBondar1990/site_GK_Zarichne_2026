@@ -1,7 +1,8 @@
 .residence .intro__card.highlights {
   width: 360px; max-width: none; padding: 0; right: 36px; bottom: 40px;
   background: var(--surface); color: var(--text); border-radius: 18px;
-  box-shadow: var(--shadow-floating); overflow: hidden;
+  box-shadow: 0 16px 34px rgb(24 31 20 / 34%), 0 4px 9px rgb(24 31 20 / 22%);
+  overflow: hidden;
 }
 .highlights {
   &__track {
@@ -11,6 +12,7 @@
     &::-webkit-scrollbar { display: none; }
   }
   &__slide {
+    position: relative;
     flex: 0 0 100%; min-width: 0;
     scroll-snap-align: start; scroll-snap-stop: always;
     padding: 16px 18px 8px;
@@ -19,23 +21,93 @@
     &--olive { background: var(--background-green); color: var(--text); }
     &--ochre { background: var(--background-ochre); color: var(--text); }
   }
-  &__dots {
-    position: absolute; right: 10px; bottom: 8px; display: flex;
+  &__icon {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--accent-ink);
+    pointer-events: none;
   }
+
+  &__controls {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    z-index: 1;
+    display: flex;
+  }
+
+  &__dots {
+    display: flex;
+  }
+
+  &__controls button {
+    position: relative;
+    width: 26px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
   &__dots button {
-    position: relative; width: 28px; height: 44px; padding: 0;
-    border: 0; background: none;
-    &::after { content: ''; position: absolute; top: 19px; left: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--control-border); }
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--control-border);
+    }
+
     &[aria-current=true]::after { background: var(--accent); }
+  }
+
+  &__rotation::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 10px;
+    height: 11px;
+    background: var(--accent-ink);
+    clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+  }
+
+  &__rotation[data-playing=true]::after {
+    background: linear-gradient(to right, var(--accent-ink) 0 36%, transparent 36% 64%, var(--accent-ink) 64%);
+    clip-path: none;
   }
 }
 .residence .intro .highlights__slide h2 {
-  color: inherit; font-size: 20px; font-weight: 500; line-height: 1.25;
-  letter-spacing: -.025em; margin: 0 0 4px;
+  max-width: calc(100% - 52px);
+  color: inherit;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  margin: 0 0 4px;
+
+  span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    margin-bottom: 4px;
+  }
 }
 .residence .intro .highlights__slide a {
   position: static; color: var(--accent-ink); font-size: 12px; line-height: 1.4;
-  display: inline-flex; align-items: center; min-height: 44px; max-width: calc(100% - 76px);
+  display: inline-flex; align-items: center; min-height: 44px; max-width: calc(100% - 106px);
   margin-top: auto; text-decoration: underline; text-underline-offset: 4px;
 }
 @media(max-width:1100px) {
@@ -43,4 +115,17 @@
 }
 @media(max-width:700px) {
   .residence .intro__card.highlights { left: 25px; right: 25px; bottom: 25px; width: auto; }
+}
+
+@media (max-width: 380px) {
+  .highlights__icon {
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+  }
+
+  .residence .intro .highlights__slide h2 {
+    max-width: calc(100% - 44px);
+    font-size: 22px;
+  }
 }

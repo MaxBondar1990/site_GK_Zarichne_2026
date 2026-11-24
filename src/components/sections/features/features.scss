@@ -18,6 +18,33 @@
   &:hover &__surface, &:focus-within &__surface { box-shadow: var(--shadow-floating); }
   &__label { font-size: 10px; font-weight: 600; letter-spacing: .12em; line-height: 1.6; }
   .feature-tile__surface h3 { color: inherit; font-size: 23px; font-weight: 500; margin-top: 12px; letter-spacing: -.035em; }
+  .feature-tile__surface .feature-tile__term {
+    margin-top: 20px;
+    font-size: clamp(16px, 2vw, 22px);
+    line-height: 1.25;
+
+    strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: clamp(30px, 4.6vw, 64px);
+      font-weight: 500;
+      letter-spacing: -.06em;
+      line-height: 1.1;
+    }
+  }
+  .feature-tile__surface .feature-tile__term--amount strong {
+    display: inline;
+    margin-bottom: 0;
+  }
+
+  &__summary {
+    margin: 12px 0 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
   &__number { font-size: clamp(70px, 7vw, 110px); letter-spacing: -.07em; line-height: 1.1; font-weight: 500; margin: 20px 0 0; }
   &__number--range { font-size: clamp(40px, 4vw, 65px); }
   &__number small { display: block; font-size: 22px; letter-spacing: 0; margin-top: 8px; }
@@ -39,9 +66,119 @@
   &--architecture { grid-column: span 2; }
   &--architecture, &--nature { color: var(--on-dark); }
   &--architecture &__surface, &--nature &__surface { padding: 0; }
-  &--architecture img, &--nature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
-  &--architecture:hover img, &--nature:hover img { transform: scale(1.05); }
+  &--architecture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
+  &--architecture:hover img { transform: scale(1.05); }
   &__foreground { position: relative; z-index: 1; padding: 28px; flex: 1; display: flex; flex-direction: column; background: linear-gradient(0deg, #26320fe6, #26320f26); }
+  &--nature &__surface { min-height: 348px; }
+  &--nature &__foreground {
+    padding-bottom: 14px;
+    background: linear-gradient(180deg, transparent 60%, var(--accent) 98% 100%);
+    text-shadow: 0 1px 4px rgb(61 25 13 / 50%);
+
+    &:has(> .feature-tile__toggle[aria-expanded=true]) {
+      background: linear-gradient(180deg, transparent 43%, var(--accent) 58% 100%);
+    }
+
+    > .feature-tile__label,
+    > h3 {
+      color: var(--accent);
+      text-shadow: 0 0 4px rgb(255 255 255 / 90%);
+    }
+
+    .feature-tile__toggle b {
+      background: var(--on-accent);
+      border-color: var(--on-accent);
+      color: var(--accent);
+      text-shadow: none;
+    }
+  }
+
+  &__slides {
+    position: absolute;
+    inset: 0;
+    background: #eee8df;
+  }
+
+  &__slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 450ms ease;
+
+    &[aria-hidden=true] { opacity: 0; }
+
+    &--plan, &--model {
+      object-fit: contain;
+      padding: 40px 8px 42px;
+    }
+
+    &--plan {
+      padding-block: 76px 34px;
+      background: #fdfdfd;
+    }
+    &--model { background: #eee8df; }
+  }
+
+  &__slide-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-top: auto;
+    padding-top: 120px;
+  }
+
+  &__slide-controls {
+    display: flex;
+    align-items: center;
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+    }
+  }
+
+  &__slide-dot::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  &__slide-dot[aria-current=true]::before { background: currentColor; }
+
+  &__slide-pause::before {
+    content: '';
+    width: 9px;
+    height: 10px;
+    background: currentColor;
+    clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+  }
+
+  &__slide-pause[data-playing]::before {
+    background: linear-gradient(to right, currentColor 0 35%, transparent 35% 65%, currentColor 65%);
+    clip-path: none;
+  }
+
+  &__slide-enlarge {
+    font-size: 12px;
+    line-height: 32px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &__slide-tools + &__toggle { margin-top: 0; padding-top: 8px; }
+
   &--olive &__surface { background: var(--brand); color: var(--on-brand); }
   &--ochre &__surface { background: var(--accent-ochre); color: var(--on-accent-ochre); }
   &--plum &__surface { background: var(--accent); color: var(--on-accent); }
