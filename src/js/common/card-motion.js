@@ -9,7 +9,7 @@ export function animateCards(container) {
   if (!container) return;
   cardContexts.get(container)?.revert();
   const cards = [...container.children].filter(element =>
-    element.matches('.life__card, .apartment-card, .plan-preview, [data-plan]')
+    element.matches('.life__card, .apartment-card, .plan-preview, [data-plan-area]')
   );
   if (!cards.length || container.closest('[hidden]')) return;
   const media = gsap.matchMedia();
